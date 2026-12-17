@@ -512,6 +512,22 @@ void _applyRulesAndGroups(
   rawConfig['rules'] = rules;
 }
 
+/// A profile may resolve its proxy servers through its own DNS listener
+/// (`proxy-server-nameserver: udp://127.0.0.1:<port>`), so the Windows build
+/// keeps the listener's port and binds it to loopback only.
+@visibleForTesting
+String loopbackDnsListen(Object? listen) {
+  if (listen is! String) {
+    return '';
+  }
+  final separator = listen.lastIndexOf(':');
+  final port = int.tryParse(listen.substring(separator + 1));
+  if (separator < 0 || port == null || port < 1 || port > 65535) {
+    return '';
+  }
+  return '$localhost:$port';
+}
+
 Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   final rawConfig = Map.from(data.rawConfig);
   final os = data.os ?? Platform.operatingSystem;
@@ -521,8 +537,8 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   _applyProviders(rawConfig, data);
   _applyDnsAndNtp(rawConfig, data);
   if (os == 'windows') {
-    // The Windows build listens on its mixed port alone.
-    (rawConfig['dns'] as Map)['listen'] = '';
+    final dns = rawConfig['dns'] as Map;
+    dns['listen'] = loopbackDnsListen(dns['listen']);
   }
   if (data.safeMode) {
     _disableHostEffects(rawConfig);
