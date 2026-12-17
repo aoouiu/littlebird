@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:fl_clash/core/api/core_client.dart';
-import 'package:fl_clash/core/api/mapping.dart';
-import 'package:fl_clash/core/api/rpc_core_api.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/core/api/core_client.dart';
+import 'package:wren/core/api/mapping.dart';
+import 'package:wren/core/api/rpc_core_api.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../core/api/fake_channel.dart';

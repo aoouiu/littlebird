@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/core.dart';
-import 'package:fl_clash/providers/route_state.dart';
-import 'package:fl_clash/providers/routed_probe.dart';
-import 'package:fl_clash/providers/state.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/core.dart';
+import 'package:wren/providers/route_state.dart';
+import 'package:wren/providers/routed_probe.dart';
+import 'package:wren/providers/state.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:riverpod/riverpod.dart';

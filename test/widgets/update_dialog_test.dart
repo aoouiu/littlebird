@@ -5,12 +5,12 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/release_asset.dart';
-import 'package:fl_clash/providers/action.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/state.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/common/release_asset.dart';
+import 'package:wren/providers/action.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,12 +54,12 @@ const _payload =
     '"Override scripts"}]}]}]}';
 
 const _bulletsOnly =
-    '<!-- flclash:changelog:begin -->\n'
+    '<!-- wren:changelog:begin -->\n'
     '- Override scripts\n'
-    '<!-- flclash:changelog:end -->\n';
+    '<!-- wren:changelog:end -->\n';
 
 String _bodyWith(String payload) =>
-    '$_bulletsOnly\n<!-- flclash:changelog:json\n$payload\n-->\n';
+    '$_bulletsOnly\n<!-- wren:changelog:json\n$payload\n-->\n';
 
 class _FeedAdapter implements HttpClientAdapter {
   _FeedAdapter(this.release, {this.gate});

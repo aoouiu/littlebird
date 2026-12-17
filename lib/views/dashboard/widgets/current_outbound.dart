@@ -1,13 +1,12 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/service_probe.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/ip_quality.dart';
-import 'package:fl_clash/providers/outbound_ip.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/providers/routed_probe.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/service_probe.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/outbound_ip.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/providers/routed_probe.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -50,11 +49,8 @@ class _ExitStatusContentState extends ConsumerState<ExitStatusContent> {
     super.dispose();
   }
 
-  void _refresh(String? ip) {
+  void _refresh() {
     _probe.refresh(const [routedOutbound]);
-    if (ip != null && ref.read(ipQualityProvider(ip)).hasError) {
-      ref.invalidate(ipQualityProvider(ip));
-    }
   }
 
   @override
@@ -66,12 +62,6 @@ class _ExitStatusContentState extends ConsumerState<ExitStatusContent> {
     final phase = entry.phase;
     final failed = phase == ProbePhase.failed && ipInfo == null;
     final awaitingExit = ipInfo == null && !failed;
-    final qualityState = ipInfo == null
-        ? null
-        : ref.watch(ipQualityProvider(ipInfo.ip));
-    final quality = qualityState?.value;
-    final qualityLoading =
-        qualityState != null && quality == null && qualityState.isLoading;
     final countryCode = ipInfo?.countryCode ?? '';
     return _ExitColumn(
       header: widget.header,
@@ -84,10 +74,10 @@ class _ExitStatusContentState extends ConsumerState<ExitStatusContent> {
           ? const AwaitedFlag()
           : const UnknownFlag(),
       failed: failed,
-      loading: awaitingExit || qualityLoading,
-      checking: phase == ProbePhase.probing || qualityLoading,
-      quality: quality,
-      onRefresh: () => _refresh(ipInfo?.ip),
+      loading: awaitingExit,
+      checking: phase == ProbePhase.probing,
+      quality: null,
+      onRefresh: _refresh,
     );
   }
 }

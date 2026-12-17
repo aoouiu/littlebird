@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/http.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/providers/http.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riverpod/riverpod.dart';
 
@@ -64,7 +64,7 @@ void main() {
     final container = buildContainer();
 
     expect(
-      FlClashHttpOverrides.findProxyFor(
+      AppHttpOverrides.findProxyFor(
         container,
         Uri.parse('http://$localhost:9090/ui'),
       ),
@@ -76,7 +76,7 @@ void main() {
     final container = buildContainer(mixedPort: 7891);
 
     expect(
-      FlClashHttpOverrides.findProxyFor(container, remote),
+      AppHttpOverrides.findProxyFor(container, remote),
       'PROXY host:secret@localhost:7891',
     );
   });
@@ -93,7 +93,7 @@ void main() {
         );
 
     expect(
-      FlClashHttpOverrides.findProxyFor(container, remote),
+      AppHttpOverrides.findProxyFor(container, remote),
       'PROXY host:secret@localhost:7890',
     );
 
@@ -105,7 +105,7 @@ void main() {
           ),
         );
     expect(
-      FlClashHttpOverrides.findProxyFor(container, remote),
+      AppHttpOverrides.findProxyFor(container, remote),
       'PROXY host:secret@localhost:7890',
     );
   });
@@ -113,7 +113,7 @@ void main() {
   test('bypasses the proxy when the core is not running', () {
     final container = buildContainer(running: false);
 
-    expect(FlClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
+    expect(AppHttpOverrides.findProxyFor(container, remote), 'DIRECT');
   });
 
   test('bypasses the proxy on an excluded SSID', () {
@@ -122,7 +122,7 @@ void main() {
       excludeSSIDs: const ['Office Wi-Fi'],
     );
 
-    expect(FlClashHttpOverrides.findProxyFor(container, remote), 'DIRECT');
+    expect(AppHttpOverrides.findProxyFor(container, remote), 'DIRECT');
   });
 
   test('keeps proxying when the current SSID is not excluded', () {
@@ -132,7 +132,7 @@ void main() {
     );
 
     expect(
-      FlClashHttpOverrides.findProxyFor(container, remote),
+      AppHttpOverrides.findProxyFor(container, remote),
       'PROXY host:secret@localhost:7890',
     );
   });
@@ -141,7 +141,7 @@ void main() {
     final container = buildContainer();
 
     expect(
-      FlClashHttpOverrides.allowBadCertificate(
+      AppHttpOverrides.allowBadCertificate(
         container,
         _FakeCertificate(),
         'example.com',
@@ -155,7 +155,7 @@ void main() {
     final container = buildContainer(checkCertificate: false);
 
     expect(
-      FlClashHttpOverrides.allowBadCertificate(
+      AppHttpOverrides.allowBadCertificate(
         container,
         _FakeCertificate(),
         'example.com',

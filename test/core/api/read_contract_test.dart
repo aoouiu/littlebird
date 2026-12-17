@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/core/api/mapping.dart';
-import 'package:fl_clash/core/api/model_api.dart';
-import 'package:fl_clash/core/api/rpc_core_api.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart'
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/core/api/mapping.dart';
+import 'package:wren/core/api/model_api.dart';
+import 'package:wren/core/api/rpc_core_api.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart'
     show MitmCheck, MitmLineView, MitmRules;
 import 'package:flutter_test/flutter_test.dart';
 

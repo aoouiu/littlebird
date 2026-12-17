@@ -1,12 +1,12 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/service_probe.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/providers/outbound_ip.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/providers/routed_probe.dart';
-import 'package:fl_clash/providers/service_status.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/service_probe.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/providers/outbound_ip.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/providers/routed_probe.dart';
+import 'package:wren/providers/service_status.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -287,15 +287,7 @@ class _OutboundIpLine extends StatelessWidget {
       ],
     );
     if (address == null) return line;
-    return Tooltip(
-      message: context.appLocalizations.outboundIp,
-      child: PressRegion(
-        onTap: () => showIpQualitySheet(context, ip: address),
-        shape: AppShape.xs,
-        overlay: PressRegion.focusOverlay,
-        child: line,
-      ),
-    );
+    return Tooltip(message: context.appLocalizations.outboundIp, child: line);
   }
 }
 

@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/desktop/privilege.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/desktop/privilege.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/app_paths.dart';

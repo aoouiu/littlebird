@@ -1,8 +1,8 @@
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/features/form/form.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/features/form/form.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

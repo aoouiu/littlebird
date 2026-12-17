@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

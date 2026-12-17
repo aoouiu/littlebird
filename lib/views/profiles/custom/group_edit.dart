@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/form/form.dart';
-import 'package:fl_clash/models/custom_profile_issues.dart';
-import 'package:fl_clash/models/models.dart' hide FileInfo;
-import 'package:fl_clash/pages/editor.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/form/form.dart';
+import 'package:wren/models/custom_profile_issues.dart';
+import 'package:wren/models/models.dart' hide FileInfo;
+import 'package:wren/pages/editor.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';

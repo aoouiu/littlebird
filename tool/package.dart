@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/args.dart';
-import 'package:fl_clash/common/release_asset.dart';
+import 'package:wren/common/release_asset.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
@@ -22,7 +22,7 @@ const defaultTargets = <ReleaseOs, List<String>>{
   ReleaseOs.android: ['apk'],
   ReleaseOs.linux: ['deb', 'appimage', 'rpm'],
   ReleaseOs.macos: ['dmg'],
-  ReleaseOs.windows: ['exe', 'zip'],
+  ReleaseOs.windows: ['zip'],
 };
 
 ArgParser createPackageArgParser() {
@@ -226,7 +226,6 @@ TargetPlan planTarget(
     (ReleaseOs.linux, 'rpm') => planRpm(context),
     (ReleaseOs.linux, 'appimage') => planAppImage(context),
     (ReleaseOs.macos, 'dmg') => planDmg(context),
-    (ReleaseOs.windows, 'exe') => planExe(context),
     (ReleaseOs.windows, 'zip') => planZip(context),
     _ => throw PackageError('${context.os.name} has no $target target'),
   };

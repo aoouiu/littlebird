@@ -1,6 +1,6 @@
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/widgets/config_item.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/widgets/config_item.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

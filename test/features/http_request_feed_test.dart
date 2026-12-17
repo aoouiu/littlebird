@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 MitmExchangeSummary _exchange(

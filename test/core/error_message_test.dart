@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/common/webdav.dart';
-import 'package:fl_clash/core/desktop/helper_client.dart';
-import 'package:fl_clash/core/desktop/launch_policy.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/l10n/l10n.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/common/webdav.dart';
+import 'package:wren/core/desktop/helper_client.dart';
+import 'package:wren/core/desktop/launch_policy.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/l10n/l10n.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

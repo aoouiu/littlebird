@@ -1,6 +1,6 @@
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
 import 'package:flutter/foundation.dart' show VoidCallback, visibleForTesting;
 import 'package:rust_api/tray.dart';
 
@@ -200,12 +200,13 @@ class AppTray implements TrayPort {
       const TrayMenuSeparator(),
       if (listsGroups) ..._buildGroupMenu(trayState: trayState, read: read),
       if (trayState.isStart) ...[
-        TrayMenuCheckbox(
-          label: appLocalizations.tun,
-          checked: trayState.tunEnable,
-          detail: shortcut(HotAction.tun),
-          onSelected: systemAction.updateTun,
-        ),
+        if (!system.isWindows)
+          TrayMenuCheckbox(
+            label: appLocalizations.tun,
+            checked: trayState.tunEnable,
+            detail: shortcut(HotAction.tun),
+            onSelected: systemAction.updateTun,
+          ),
         TrayMenuCheckbox(
           label: appLocalizations.systemProxy,
           checked: trayState.systemProxy,

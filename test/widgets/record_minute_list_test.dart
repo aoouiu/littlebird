@@ -1,5 +1,5 @@
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/widgets/record_minute_list.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/widgets/record_minute_list.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';

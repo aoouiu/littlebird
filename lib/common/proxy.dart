@@ -1,11 +1,13 @@
 import 'dart:convert';
+import 'dart:ffi' as ffi;
 import 'dart:io';
+import 'dart:isolate';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/print.dart';
-import 'package:fl_clash/common/system.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart' show ProxyState;
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/print.dart';
+import 'package:wren/common/system.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart' show ProxyState;
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:rust_api/rust_api.dart' as rust_api;
 
@@ -194,6 +196,21 @@ class SystemProxyQueue {
     return _enqueue(_stop);
   }
 
+  /// A crash or a kill skips the exit path and leaves the system proxy on
+  /// [port] with nothing behind it; queued first, this clears it before the
+  /// run sets anything.
+  Future<void> clearStale(int port) {
+    if (!Platform.isWindows) {
+      return Future.value();
+    }
+    return _enqueue(() async {
+      final cleared = await Isolate.run(() => _clearStaleWindowsProxy(port));
+      if (!cleared) {
+        _logFailure(const SystemProxyFailure('stale proxy check failed'));
+      }
+    });
+  }
+
   Future<void> _stop() async {
     if (!_applied) {
       return;
@@ -220,6 +237,20 @@ class SystemProxyQueue {
         logLevel: LogLevel.warning,
       );
     });
+  }
+}
+
+/// rust_api's `wren_clear_stale_proxy`, which waits up to two seconds for a
+/// port that is still listening, so it runs off the UI isolate.
+bool _clearStaleWindowsProxy(int port) {
+  try {
+    final clear = ffi.DynamicLibrary.open('rust_api.dll')
+        .lookupFunction<ffi.Bool Function(ffi.Uint16), bool Function(int)>(
+          'wren_clear_stale_proxy',
+        );
+    return clear(port);
+  } on ArgumentError {
+    return false;
   }
 }
 

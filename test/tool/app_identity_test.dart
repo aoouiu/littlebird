@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
+import 'package:wren/common/constant.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 
 /// Each minute once, newest first, whatever order [items] come in.

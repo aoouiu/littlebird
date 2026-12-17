@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui' show ClipOp;
 
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/state.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';

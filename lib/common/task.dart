@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/mitm_module_file.dart';
-import 'package:fl_clash/common/mitm_network.dart';
-import 'package:fl_clash/common/path.dart';
-import 'package:fl_clash/common/string.dart';
-import 'package:fl_clash/common/yaml.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/mitm_module_file.dart';
+import 'package:wren/common/mitm_network.dart';
+import 'package:wren/common/path.dart';
+import 'package:wren/common/string.dart';
+import 'package:wren/common/yaml.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
@@ -520,6 +520,10 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   _applySnifferAndMitm(rawConfig, data, tun);
   _applyProviders(rawConfig, data);
   _applyDnsAndNtp(rawConfig, data);
+  if (os == 'windows') {
+    // The Windows build listens on its mixed port alone.
+    (rawConfig['dns'] as Map)['listen'] = '';
+  }
   if (data.safeMode) {
     _disableHostEffects(rawConfig);
   }

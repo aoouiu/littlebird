@@ -1,9 +1,9 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/ui/ui.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/ui/ui.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/style.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/shapes/shapes.dart';
@@ -46,6 +46,11 @@ _RowMetrics _tileMetricsOf(DashboardDensity density) => density.isCompact
       );
 
 enum TakeoverSwitch { systemProxy, tun }
+
+/// The Windows build has no TUN.
+List<TakeoverSwitch> get _shownSwitches => system.isWindows
+    ? const [TakeoverSwitch.systemProxy]
+    : TakeoverSwitch.values;
 
 class _TakeoverRow extends ConsumerWidget {
   const _TakeoverRow({
@@ -138,14 +143,14 @@ class NetworkTakeoverCard extends StatelessWidget {
                 iconSize: metrics.icon,
                 padding: metrics.padding,
                 titles: [
-                  for (final kind in TakeoverSwitch.values)
+                  for (final kind in _shownSwitches)
                     _titleOf(context, kind),
                 ],
               );
               return Column(
                 spacing: 8,
                 children: [
-                  for (final kind in TakeoverSwitch.values)
+                  for (final kind in _shownSwitches)
                     _TakeoverRow(
                       kind: kind,
                       metrics: metrics,
@@ -183,7 +188,7 @@ class NetworkTakeoverTile extends StatelessWidget {
             iconSize: metrics.icon,
             padding: metrics.padding,
             titles: [
-              for (final kind in TakeoverSwitch.values) _titleOf(context, kind),
+              for (final kind in _shownSwitches) _titleOf(context, kind),
             ],
           ),
         ),

@@ -1,15 +1,15 @@
 import 'dart:typed_data';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/features/ip_quality/labels.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/features/ip_quality/labels.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -94,17 +94,8 @@ class OutboundExitRow extends StatelessWidget {
     final appLocalizations = context.appLocalizations;
     final Widget ip = info != null
         ? Tooltip(
-            message: appLocalizations.details(appLocalizations.outboundIp),
-            child: FocusRing(
-              shape: AppShape.xs,
-              standsOff: true,
-              child: PressRegion(
-                onTap: () => showIpQualitySheet(context, ip: info.ip),
-                shape: AppShape.xs,
-                overlay: PressRegion.focusOverlay,
-                child: _IpText(ip: info.ip, style: style),
-              ),
-            ),
+            message: appLocalizations.outboundIp,
+            child: _IpText(ip: info.ip, style: style),
           )
         : failed
         ? Text(

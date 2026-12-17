@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/config.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:rust_api/window.dart';
@@ -40,13 +40,8 @@ class Window implements WindowPort {
   }
 
   Future<void> init(int version, WindowProps props) async {
-    if (!safeModeBuild) {
-      if (system.isWindows) {
-        unawaited(protocol.registerWindows(protocolSchemes));
-      }
-      if (system.isLinux) {
-        unawaited(protocol.registerLinux(protocolSchemes));
-      }
+    if (!safeModeBuild && system.isLinux) {
+      unawaited(protocol.registerLinux(protocolSchemes));
     }
     await desktopWindow.ensureInitialized();
     _supportsPosition = !system.isMacOS;

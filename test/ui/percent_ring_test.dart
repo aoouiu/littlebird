@@ -1,12 +1,12 @@
 import 'dart:math' as math;
 
-import 'package:fl_clash/common/app_update.dart';
-import 'package:fl_clash/database/usage.dart';
-import 'package:fl_clash/ui/percent_ring.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status_builtin.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status_card.dart';
-import 'package:fl_clash/views/usage/usage_summary.dart';
+import 'package:wren/common/app_update.dart';
+import 'package:wren/database/usage.dart';
+import 'package:wren/ui/percent_ring.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/views/dashboard/widgets/live_status_builtin.dart';
+import 'package:wren/views/dashboard/widgets/live_status_card.dart';
+import 'package:wren/views/usage/usage_summary.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prism_ui/prism_ui.dart';

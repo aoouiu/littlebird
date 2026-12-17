@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/tray.dart';
-import 'package:fl_clash/common/window.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/providers/action.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/state.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/common/tray.dart';
+import 'package:wren/common/window.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/providers/action.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/state.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/tray.dart';

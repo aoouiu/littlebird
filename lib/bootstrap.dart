@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fl_clash/common/boot_record.dart';
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/launch.dart';
-import 'package:fl_clash/common/tray.dart';
-import 'package:fl_clash/common/window.dart';
-import 'package:fl_clash/database/database.dart';
-import 'package:fl_clash/database/migration.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/plugins/app.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/views/disclaimer.dart';
-import 'package:fl_clash/views/navigation.dart';
+import 'package:wren/common/boot_record.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/common/launch.dart';
+import 'package:wren/common/tray.dart';
+import 'package:wren/common/window.dart';
+import 'package:wren/database/database.dart';
+import 'package:wren/database/migration.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/plugins/app.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/state.dart';
+import 'package:wren/views/disclaimer.dart';
+import 'package:wren/views/navigation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:dynamic_color/dynamic_color.dart';
@@ -95,6 +95,9 @@ class Bootstrap {
     if (_resetMixedPort != null) {
       await preferences.saveConfig(config);
     }
+    unawaited(
+      systemProxyQueue?.clearStale(config.patchClashConfig.mixedPort),
+    );
     _bootDecision = await bootGuard.evaluate(
       profileId: config.currentProfileId,
     );
@@ -161,7 +164,6 @@ class Bootstrap {
   Future<void> _initApp() async {
     unawaited(_container.read(systemActionProvider.notifier).updateTray());
     unawaited(_container.read(updateActionProvider.notifier).settle());
-    unawaited(_container.read(updateActionProvider.notifier).checkUpdate());
     unawaited(
       autoLaunch?.updateStatus(_container.read(appSettingProvider).autoLaunch),
     );
@@ -245,7 +247,7 @@ class Bootstrap {
   /// up front: the core only starts after the disclaimer is accepted.
   bool get _isDisclaimerAcceptedByEnvironment =>
       system.isDesktop &&
-      Platform.environment['FLCLASH_ACCEPT_DISCLAIMER'] == '1';
+      Platform.environment['WREN_ACCEPT_DISCLAIMER'] == '1';
 
   /// Android's exit only finishes the activity, so Dart keeps running after
   /// [SystemAction.handleExit] returns and must not go on to start the app.

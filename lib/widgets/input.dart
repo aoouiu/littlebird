@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/models/common.dart';
-import 'package:fl_clash/ui/ui.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/models/common.dart';
+import 'package:wren/ui/ui.dart';
 import 'package:flutter/widgets.dart';
 
 class BatchInput<T> {

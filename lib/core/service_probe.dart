@@ -1,7 +1,5 @@
-import 'dart:convert';
-
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/foundation.dart';
 
 import 'api/model_api.dart';
@@ -166,19 +164,10 @@ Future<Map<ServiceTarget, ServiceCheck>> checkServices(
   };
 }
 
-IpInfo Function(String) _json(IpInfo Function(Map<String, dynamic>) parse) {
-  return (body) => parse(jsonDecode(body) as Map<String, dynamic>);
-}
-
+/// Asked only while the status card shows the exit address, which is off by
+/// default.
 final Map<String, IpInfo Function(String)> ipInfoSources = {
   'https://www.cloudflare.com/cdn-cgi/trace': IpInfo.fromCloudflareTrace,
-  'https://api.ip.sb/geoip': _json(IpInfo.fromIpSbJson),
-  'https://ipinfo.io/json': _json(IpInfo.fromIpInfoIoJson),
-  'https://ipwho.is': _json(IpInfo.fromIpWhoIsJson),
-  'https://get.geojs.io/v1/ip/geo.json': _json(IpInfo.fromGeoJsJson),
-  'https://api.country.is': _json(IpInfo.fromCountryIsJson),
-  'https://api.ipquery.io/?format=json': _json(IpInfo.fromIpQueryJson),
-  'https://ident.me/json': _json(IpInfo.fromIdentMeJson),
 };
 
 /// Raw so the route stamp survives; [parseOutboundIp] reads the address.

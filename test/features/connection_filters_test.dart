@@ -1,6 +1,6 @@
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/connection/connection_filters.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/connection/connection_filters.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TrackerInfo _connection(int id, {bool open = true}) => TrackerInfo(

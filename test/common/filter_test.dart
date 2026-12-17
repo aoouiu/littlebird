@@ -1,9 +1,9 @@
 import 'dart:ui';
 
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/connection/connection.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/connection/connection.dart';
+import 'package:wren/models/models.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -1,4 +1,4 @@
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/widgets.dart';
 
 import 'connection_rows.dart';

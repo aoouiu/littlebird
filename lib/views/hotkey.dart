@@ -1,11 +1,11 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/widgets/outbound_mode.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/dashboard/widgets/outbound_mode.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,7 +44,9 @@ List<(String, List<HotAction>)> _sections(AppLocalizations appLocalizations) {
     ),
     (
       appLocalizations.network,
-      const [HotAction.proxy, HotAction.tun, HotAction.copyEnv],
+      system.isWindows
+          ? const [HotAction.proxy, HotAction.copyEnv]
+          : const [HotAction.proxy, HotAction.tun, HotAction.copyEnv],
     ),
     (
       appLocalizations.proxies,

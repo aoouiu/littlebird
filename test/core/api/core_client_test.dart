@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:fl_clash/core/api/core_client.dart';
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/core/api/errors.dart';
-import 'package:fl_clash/core/api/frame_channel.dart';
+import 'package:wren/core/api/core_client.dart';
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/core/api/errors.dart';
+import 'package:wren/core/api/frame_channel.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 

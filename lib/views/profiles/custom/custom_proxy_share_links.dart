@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/models/custom_proxy_names.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/models/custom_proxy_names.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 
 Future<Map<int, List<Map<String, dynamic>>>> decodeCustomProxyShareLinks(

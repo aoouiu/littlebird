@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:fl_clash/core/desktop/lifecycle.dart';
-import 'package:fl_clash/core/desktop/model.dart';
-import 'package:fl_clash/core/service.dart';
+import 'package:wren/core/desktop/lifecycle.dart';
+import 'package:wren/core/desktop/model.dart';
+import 'package:wren/core/service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

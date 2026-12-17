@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/plugins/app_icon.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/plugins/app_icon.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

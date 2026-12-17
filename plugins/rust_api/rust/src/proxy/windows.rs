@@ -77,21 +77,22 @@ fn stop_locked() -> bool {
     stopped
 }
 
-/// Clears a `127.0.0.1:<port>` proxy or PAC URL that nothing listens behind. The
-/// installer and uninstaller call it after killing the app, whose exit path is
-/// what normally turns the system proxy off.
-fn clear_stale() -> bool {
+/// Clears a `127.0.0.1:<port>` proxy or PAC URL that nothing listens behind,
+/// left by a run that ended without its exit path (a crash or a kill).
+fn clear_stale(port: u16) -> bool {
     let _settings = lock_settings();
     let mut released = HashMap::new();
-    let cleared =
-        for_each_connection(|connection| clear_stale_for_connection(connection, &mut released));
+    let cleared = for_each_connection(|connection| {
+        clear_stale_for_connection(connection, port, &mut released)
+    });
     let notified = notify_settings_changed();
     cleared && notified
 }
 
+/// Called by the app at startup with its own mixed port, before it sets anything.
 #[no_mangle]
-pub extern "C" fn flclash_clear_stale_proxy() -> bool {
-    clear_stale()
+pub extern "C" fn wren_clear_stale_proxy(port: u16) -> bool {
+    clear_stale(port)
 }
 
 fn lock_settings() -> MutexGuard<'static, ()> {
@@ -189,7 +190,11 @@ fn for_each_connection(mut visit: impl FnMut(PWSTR) -> bool) -> bool {
     success
 }
 
-fn clear_stale_for_connection(connection: PWSTR, released: &mut HashMap<u16, bool>) -> bool {
+fn clear_stale_for_connection(
+    connection: PWSTR,
+    own_port: u16,
+    released: &mut HashMap<u16, bool>,
+) -> bool {
     let mut options = [
         flags_option(0),
         string_option(INTERNET_PER_CONN_PROXY_SERVER, null_mut()),
@@ -212,9 +217,10 @@ fn clear_stale_for_connection(connection: PWSTR, released: &mut HashMap<u16, boo
     let server = unsafe { take_global_string(options[1].Value.pszValue) };
     let pac_url = unsafe { take_global_string(options[2].Value.pszValue) };
     let mut is_released = |port: u16| {
-        *released
-            .entry(port)
-            .or_insert_with(|| is_port_released(port))
+        port == own_port
+            && *released
+                .entry(port)
+                .or_insert_with(|| is_port_released(port))
     };
     let mut cleared = flags;
     if flags & PROXY_TYPE_PROXY != 0 && local_proxy_port(&server).is_some_and(&mut is_released) {
@@ -320,7 +326,7 @@ fn watch_session_end() {
 fn run_session_window() {
     unsafe {
         let instance = GetModuleHandleW(null());
-        let class = wide("FlClashSystemProxySession");
+        let class = wide("WrenSessionWatcher");
         let window_class = WNDCLASSW {
             lpfnWndProc: Some(session_window_proc),
             hInstance: instance,

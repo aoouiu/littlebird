@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 
 import 'layout.dart';
@@ -79,10 +80,13 @@ extension DashboardWidgetGrid on DashboardWidget {
       ),
       DashboardWidget.outboundMode => const OutboundModeBar(),
       DashboardWidget.vpnButton => const VpnTile(),
-      DashboardWidget.networkTakeover => pair(
-        const NetworkTakeoverTile(TakeoverSwitch.systemProxy),
-        const NetworkTakeoverTile(TakeoverSwitch.tun),
-      ),
+      DashboardWidget.networkTakeover =>
+        system.isWindows
+            ? const NetworkTakeoverTile(TakeoverSwitch.systemProxy)
+            : pair(
+                const NetworkTakeoverTile(TakeoverSwitch.systemProxy),
+                const NetworkTakeoverTile(TakeoverSwitch.tun),
+              ),
       DashboardWidget.serviceStatus => WidthBuilder(
         builder: (context, width) {
           final scale = DashboardDensityScope.scaleOf(context);

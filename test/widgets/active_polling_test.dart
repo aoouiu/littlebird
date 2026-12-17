@@ -1,4 +1,4 @@
-import 'package:fl_clash/widgets/active_polling.dart';
+import 'package:wren/widgets/active_polling.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

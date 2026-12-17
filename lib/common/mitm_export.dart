@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/mitm_body.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/mitm_body.dart';
+import 'package:wren/models/models.dart';
 
 String _shellQuoted(String text) => "'${text.replaceAll("'", r"'\''")}'";
 

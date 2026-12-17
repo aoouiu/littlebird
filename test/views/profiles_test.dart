@@ -1,6 +1,6 @@
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/views/profiles/profiles.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/state.dart';
+import 'package:wren/views/profiles/profiles.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

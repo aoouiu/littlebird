@@ -1,11 +1,11 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/views/dashboard/widgets/card.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/views/dashboard/widgets/card.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 
 import 'capture_stats.dart';

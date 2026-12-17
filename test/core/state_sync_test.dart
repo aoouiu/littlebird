@@ -1,4 +1,4 @@
-import 'package:fl_clash/core/core.dart';
+import 'package:wren/core/core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/core_mocks.dart';

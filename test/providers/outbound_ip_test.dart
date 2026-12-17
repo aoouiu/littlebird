@@ -1,9 +1,9 @@
-import 'package:fl_clash/core/service_probe.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/providers/core.dart';
-import 'package:fl_clash/providers/outbound_ip.dart';
-import 'package:fl_clash/providers/route_state.dart';
-import 'package:fl_clash/providers/routed_probe.dart';
+import 'package:wren/core/service_probe.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/providers/core.dart';
+import 'package:wren/providers/outbound_ip.dart';
+import 'package:wren/providers/route_state.dart';
+import 'package:wren/providers/routed_probe.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:riverpod/riverpod.dart';
 

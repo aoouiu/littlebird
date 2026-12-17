@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/mitm_network.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/mitm.dart';
+import 'package:wren/common/mitm_network.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/mitm.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

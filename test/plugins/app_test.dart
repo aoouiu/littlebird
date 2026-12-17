@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:dio/dio.dart';
-import 'package:fl_clash/common/boot_record.dart';
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/exception.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/plugins/app.dart';
+import 'package:wren/common/boot_record.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/exception.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/plugins/app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

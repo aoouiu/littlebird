@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart' as models;
-import 'package:fl_clash/models/models.dart'
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart' as models;
+import 'package:wren/models/models.dart'
     show
         ConfigWarning,
         ConfigWarningLevel,
@@ -314,7 +314,10 @@ models.PatchClashConfig effectiveConfigOf(
 }) {
   final base = config.forTrafficStatistics(trafficStatistics);
   return base.copyWith(
-    tun: base.tun.copyWith(enable: base.tun.enable && tunAllowed && !safeMode),
+    tun: base.tun.copyWith(
+      enable:
+          base.tun.enable && tunAllowed && !safeMode && !system.isWindows,
+    ),
     externalController: _effectiveControllerOf(base, safeMode: safeMode),
   );
 }

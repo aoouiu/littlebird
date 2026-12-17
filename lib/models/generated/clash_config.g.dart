@@ -520,7 +520,7 @@ _Dns _$DnsFromJson(Map<String, dynamic> json) => _Dns(
   enhancedMode:
       $enumDecodeNullable(_$DnsModeEnumMap, json['enhanced-mode']) ??
       DnsMode.redirHost,
-  fakeIpRange: json['fake-ip-range'] as String? ?? '198.18.0.1/16',
+  fakeIpRange: json['fake-ip-range'] as String? ?? '10.247.0.1/16',
   fakeIpRange6: json['fake-ip-range6'] as String? ?? '',
   fakeIpFilter:
       (json['fake-ip-filter'] as List<dynamic>?)
@@ -1093,7 +1093,7 @@ _PatchClashConfig _$PatchClashConfigFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as String),
           ) ??
           const {},
-      geoAutoUpdate: json['geo-auto-update'] as bool? ?? true,
+      geoAutoUpdate: json['geo-auto-update'] as bool? ?? false,
       geoUpdateInterval: (json['geo-update-interval'] as num?)?.toInt() ?? 24,
       testUrl: json['test-url'] as String? ?? defaultTestUrl,
       generalOverrideKeys: json['general-override-keys'] == null
@@ -1177,7 +1177,7 @@ const _$InterfaceNameModeEnumMap = {
 
 const _$ExternalControllerStatusEnumMap = {
   ExternalControllerStatus.close: '',
-  ExternalControllerStatus.open: '127.0.0.1:9090',
+  ExternalControllerStatus.open: '127.0.0.1:52472',
 };
 
 const _$GeneralOverrideKeyEnumMap = {

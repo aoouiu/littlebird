@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/providers/mitm.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/providers/mitm.dart';
+import 'package:wren/ui/icons/icons.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/prism_ui.dart';

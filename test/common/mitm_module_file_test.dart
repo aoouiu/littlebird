@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:fl_clash/common/mitm_module_file.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/mitm_module_file.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

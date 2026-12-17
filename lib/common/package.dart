@@ -1,17 +1,16 @@
-import 'dart:io';
-
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'constant.dart';
+
 extension PackageInfoExtension on PackageInfo {
-  String get ua => [
-    '$appName/v$version',
-    'clash-verge',
-    'Platform/${Platform.operatingSystem}',
-  ].join(' ');
+  /// The default subscription and provider User-Agent. A server that answers
+  /// it with a bare link list instead of a Clash config needs a client UA,
+  /// picked under Settings → User-Agent.
+  String get ua => browserUa;
 }
 
-const releaseNotesBeginMarker = '<!-- flclash:changelog:begin -->';
-const releaseNotesEndMarker = '<!-- flclash:changelog:end -->';
+const releaseNotesBeginMarker = '<!-- wren:changelog:begin -->';
+const releaseNotesEndMarker = '<!-- wren:changelog:end -->';
 
 List<String> parseReleaseBody(String? body) {
   if (body == null) return [];

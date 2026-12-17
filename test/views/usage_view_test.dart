@@ -1,14 +1,14 @@
 import 'dart:async';
 
 import 'package:drift/native.dart';
-import 'package:fl_clash/database/usage.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/providers/usage.dart';
-import 'package:fl_clash/views/usage/usage.dart';
-import 'package:fl_clash/views/usage/usage_detail.dart';
-import 'package:fl_clash/views/usage/usage_summary.dart';
+import 'package:wren/database/usage.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/providers/usage.dart';
+import 'package:wren/views/usage/usage.dart';
+import 'package:wren/views/usage/usage_detail.dart';
+import 'package:wren/views/usage/usage_summary.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

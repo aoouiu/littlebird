@@ -1,6 +1,6 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/mitm.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/mitm.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/module_reads.dart';

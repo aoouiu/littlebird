@@ -1,6 +1,6 @@
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/action.dart';
-import 'package:fl_clash/providers/database.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/action.dart';
+import 'package:wren/providers/database.dart';
 
 class RecordingCustomProxies extends CustomProxies {
   RecordingCustomProxies([this.initial = const []]);

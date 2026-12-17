@@ -145,6 +145,9 @@ class SystemAction extends _$SystemAction {
   }
 
   void updateTun() {
+    if (system.isWindows) {
+      return;
+    }
     ref
         .read(patchClashConfigProvider.notifier)
         .update((state) => state.copyWith.tun(enable: !state.tun.enable));
