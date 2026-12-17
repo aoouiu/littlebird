@@ -1,4 +1,4 @@
-import 'package:fl_clash/common/release_asset.dart';
+import 'package:wren/common/release_asset.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

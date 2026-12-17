@@ -1,5 +1,5 @@
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:test/test.dart';
 
 ProfileOverrides _dns(Dns dns, DnsOverrideKey key) =>

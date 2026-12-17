@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/api/core_api.dart';
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/core/api/errors.dart';
-import 'package:fl_clash/core/api/mapping.dart';
-import 'package:fl_clash/core/api/model_api.dart';
-import 'package:fl_clash/core/controller.dart';
-import 'package:fl_clash/core/desktop/model.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/api/core_api.dart';
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/core/api/errors.dart';
+import 'package:wren/core/api/mapping.dart';
+import 'package:wren/core/api/model_api.dart';
+import 'package:wren/core/controller.dart';
+import 'package:wren/core/desktop/model.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

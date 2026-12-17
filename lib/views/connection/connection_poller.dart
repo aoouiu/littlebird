@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Reads the open connections into the log, after its last poll's samples.

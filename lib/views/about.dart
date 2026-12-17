@@ -1,134 +1,20 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status_builtin.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/state.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-@immutable
-class Contributor {
-  final String avatar;
-  final String name;
-
-  const Contributor({required this.avatar, required this.name});
-}
 
 class AboutView extends ConsumerWidget {
   const AboutView({super.key});
 
-  static const _contributors = [
-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
-  ];
-
-  Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
-    final outcome = await ref
-        .read(updateActionProvider.notifier)
-        .checkUpdate(user: true);
-    if (outcome == UpdateCheckOutcome.downloading && context.mounted) {
-      showLiveStatus(context, watchUpdateStatuses);
-    }
-  }
-
-  Widget _buildLinkItem({
-    required Widget leading,
-    required String title,
-    required String url,
-    required String label,
-  }) {
-    return ListItem(
-      leading: leading,
-      title: Text(title),
-      subtitle: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: const GlyphIcon(AppGlyphs.openExternal),
-      onTap: () {
-        dialogs.openUrl(url);
-      },
-    );
-  }
-
-  Widget _buildMoreSection(
-    BuildContext context,
-    Widget Function(Glyph) buildLeading,
-  ) {
-    final appLocalizations = context.appLocalizations;
-    return generateSection(
-      title: appLocalizations.more,
-      items: [
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.code),
-          title: appLocalizations.project,
-          url: 'https://github.com/$repository',
-          label: 'github.com/$repository',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.cpu),
-          title: appLocalizations.core,
-          url: 'https://github.com/concord-net/concord',
-          label: 'github.com/concord-net/concord',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.layers),
-          title: appLocalizations.ui,
-          url: 'https://github.com/chen08209/prism_ui',
-          label: 'github.com/chen08209/prism_ui',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
-        ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appLocalizations = context.appLocalizations;
-    final isLoading = ref.watch(
-      appUpdateStateProvider.select((state) => state is UpdateChecking),
-    );
-    final filledPrefixIcons = ListLeadingStyle.maybeOf(context)?.toneOf != null;
-    final badgeRowHeight = filledPrefixIcons
-        ? null
-        : MeasureScope.of(
-            context,
-          ).listTwoLineRowHeight(ListTextScope.of(context));
-
-    Widget buildLeading(Glyph glyph) {
-      if (filledPrefixIcons) return GlyphIcon(glyph);
-      return Builder(
-        builder: (context) {
-          final colorScheme = context.colorScheme;
-          return DecoratedBox(
-            decoration: ShapeDecoration(
-              color: context.raisedSurfaceLevel.colorOf(colorScheme),
-              shape: AppShape.md,
-            ),
-            child: SizedBox.square(
-              dimension: 40,
-              child: Center(
-                child: GlyphIcon(
-                  glyph,
-                  size: 20,
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          );
-        },
-      );
-    }
-
     return Scaffold(
-      isLoading: isLoading,
       title: appLocalizations.about,
       body: ListView(
         padding: context.listInsets.page().copyWith(
@@ -137,9 +23,6 @@ class AboutView extends ConsumerWidget {
         ),
         children: [
           _AboutHero(
-            onCheckUpdate: () {
-              _checkUpdate(context, ref);
-            },
             onEnterDeveloperMode: () {
               ref
                   .read(appSettingProvider.notifier)
@@ -150,62 +33,6 @@ class AboutView extends ConsumerWidget {
               );
             },
           ),
-          const SizedBox(height: 8),
-          generateSection(
-            title: appLocalizations.update,
-            items: [
-              ConfigToggleItem(
-                leading: buildLeading(AppGlyphs.autoCheckUpdate),
-                minHeight: badgeRowHeight,
-                title: (l) => l.autoCheckUpdate,
-                selector: appSettingProvider.select(
-                  (state) => state.autoCheckUpdate,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(autoCheckUpdate: value)),
-              ),
-              ConfigOptionsItem<UpdateChannel>(
-                leading: buildLeading(AppGlyphs.updateChannel),
-                minHeight: badgeRowHeight,
-                title: (l) => l.updateChannel,
-                options: UpdateChannel.values,
-                textBuilder: (channel) => channel.label,
-                selector: appSettingProvider.select(
-                  (state) => state.updateChannel,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(updateChannel: value)),
-              ),
-            ],
-          ),
-          _buildMoreSection(context, buildLeading),
-          generateSection(
-            title: appLocalizations.otherContributors,
-            items: [
-              for (final contributor in _contributors)
-                ListItem(
-                  leading: Container(
-                    width: 40,
-                    height: 40,
-                    foregroundDecoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage(contributor.avatar),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: context.colorScheme.primaryContainer,
-                    ),
-                  ),
-                  title: Text(contributor.name),
-                  subtitle: Text(appLocalizations.appIconDesign),
-                ),
-            ],
-          ),
         ],
       ),
     );
@@ -213,13 +40,9 @@ class AboutView extends ConsumerWidget {
 }
 
 class _AboutHero extends StatelessWidget {
-  final VoidCallback onCheckUpdate;
   final VoidCallback onEnterDeveloperMode;
 
-  const _AboutHero({
-    required this.onCheckUpdate,
-    required this.onEnterDeveloperMode,
-  });
+  const _AboutHero({required this.onEnterDeveloperMode});
 
   static const _logoSize = 96.0;
   static const _logoInset = 14.0;
@@ -282,13 +105,6 @@ class _AboutHero extends StatelessWidget {
                   .of(context)
                   .copyWith(color: colorScheme.onSurfaceVariant, height: 1.5),
             ),
-          ),
-          const SizedBox(height: 20),
-          TonalButton(
-            size: TonalButtonSize.bar,
-            glyph: AppGlyphs.sync,
-            label: appLocalizations.checkUpdate,
-            onPressed: onCheckUpdate,
           ),
         ],
       ),

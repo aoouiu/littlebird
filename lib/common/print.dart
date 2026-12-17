@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/widgets.dart';
 
 import 'app_ports.dart';

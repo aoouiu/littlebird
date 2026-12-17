@@ -1,4 +1,4 @@
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> openDetailTab(WidgetTester tester, String label) async {

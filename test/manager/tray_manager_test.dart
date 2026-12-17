@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/common/app_ports.dart';
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/tray.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/manager/locale_manager.dart';
-import 'package:fl_clash/manager/tray_manager.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/common/app_ports.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/tray.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/manager/locale_manager.dart';
+import 'package:wren/manager/tray_manager.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/state.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

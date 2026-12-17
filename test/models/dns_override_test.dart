@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:test/test.dart';
 
 import '../helpers/concord_config.dart';

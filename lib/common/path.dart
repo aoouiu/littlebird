@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/datetime.dart';
-import 'package:fl_clash/common/future.dart';
-import 'package:fl_clash/common/release_asset.dart';
-import 'package:fl_clash/common/snowflake.dart';
-import 'package:fl_clash/common/system.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/datetime.dart';
+import 'package:wren/common/future.dart';
+import 'package:wren/common/release_asset.dart';
+import 'package:wren/common/snowflake.dart';
+import 'package:wren/common/system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
@@ -19,16 +19,33 @@ class AppPath {
   Completer<Directory> cacheDir = Completer();
 
   @visibleForTesting
-  static Future<Directory> Function() supportDirectory =
-      getApplicationSupportDirectory;
+  static Future<Directory> Function() supportDirectory = Platform.isWindows
+      ? () => portableDirectory('home')
+      : getApplicationSupportDirectory;
 
   @visibleForTesting
-  static Future<Directory> Function() temporaryDirectory =
-      getTemporaryDirectory;
+  static Future<Directory> Function() temporaryDirectory = Platform.isWindows
+      ? () => portableDirectory('tmp')
+      : getTemporaryDirectory;
 
   @visibleForTesting
-  static Future<Directory> Function() cacheDirectory =
-      getApplicationCacheDirectory;
+  static Future<Directory> Function() cacheDirectory = Platform.isWindows
+      ? () => portableDirectory('cache')
+      : getApplicationCacheDirectory;
+
+  /// The Windows build keeps everything it writes in [portableDataDirectoryName]
+  /// beside the executable; the runner points TEMP and TMP at its `tmp` too.
+  static Future<Directory> portableDirectory(String name) async {
+    final directory = Directory(
+      join(
+        dirname(Platform.resolvedExecutable),
+        portableDataDirectoryName,
+        name,
+      ),
+    );
+    await directory.create(recursive: true);
+    return directory;
+  }
 
   @visibleForTesting
   static Future<Directory?> Function() downloadDirectory =
@@ -116,7 +133,7 @@ class AppPath {
 
   Future<String> get lockFilePath async {
     final homeDirPath = await appPath.homeDirPath;
-    return join(homeDirPath, 'FlClash.lock');
+    return join(homeDirPath, '$appName.lock');
   }
 
   Future<String> get configFilePath async {

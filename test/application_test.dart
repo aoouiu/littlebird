@@ -1,6 +1,6 @@
-import 'package:fl_clash/application.dart';
-import 'package:fl_clash/manager/hotkey_manager.dart';
-import 'package:fl_clash/manager/manager.dart';
+import 'package:wren/application.dart';
+import 'package:wren/manager/hotkey_manager.dart';
+import 'package:wren/manager/manager.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

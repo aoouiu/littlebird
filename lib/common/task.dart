@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/mitm_module_file.dart';
-import 'package:fl_clash/common/mitm_network.dart';
-import 'package:fl_clash/common/path.dart';
-import 'package:fl_clash/common/string.dart';
-import 'package:fl_clash/common/yaml.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/mitm_module_file.dart';
+import 'package:wren/common/mitm_network.dart';
+import 'package:wren/common/path.dart';
+import 'package:wren/common/string.dart';
+import 'package:wren/common/yaml.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart';
@@ -512,6 +512,22 @@ void _applyRulesAndGroups(
   rawConfig['rules'] = rules;
 }
 
+/// A profile may resolve its proxy servers through its own DNS listener
+/// (`proxy-server-nameserver: udp://127.0.0.1:<port>`), so the Windows build
+/// keeps the listener's port and binds it to loopback only.
+@visibleForTesting
+String loopbackDnsListen(Object? listen) {
+  if (listen is! String) {
+    return '';
+  }
+  final separator = listen.lastIndexOf(':');
+  final port = int.tryParse(listen.substring(separator + 1));
+  if (separator < 0 || port == null || port < 1 || port > 65535) {
+    return '';
+  }
+  return '$localhost:$port';
+}
+
 Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   final rawConfig = Map.from(data.rawConfig);
   final os = data.os ?? Platform.operatingSystem;
@@ -520,6 +536,10 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   _applySnifferAndMitm(rawConfig, data, tun);
   _applyProviders(rawConfig, data);
   _applyDnsAndNtp(rawConfig, data);
+  if (os == 'windows') {
+    final dns = rawConfig['dns'] as Map;
+    dns['listen'] = loopbackDnsListen(dns['listen']);
+  }
   if (data.safeMode) {
     _disableHostEffects(rawConfig);
   }

@@ -1,8 +1,8 @@
-import 'package:fl_clash/database/usage.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/usage_period.dart';
-import 'package:fl_clash/views/dashboard/style.dart';
-import 'package:fl_clash/views/usage/usage_summary.dart';
+import 'package:wren/database/usage.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/usage_period.dart';
+import 'package:wren/views/dashboard/style.dart';
+import 'package:wren/views/usage/usage_summary.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

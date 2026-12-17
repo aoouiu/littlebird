@@ -1,10 +1,10 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/features/form/form.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/database.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/views/config/general.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/features/form/form.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/providers/database.dart';
+import 'package:wren/state.dart';
+import 'package:wren/views/config/general.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';

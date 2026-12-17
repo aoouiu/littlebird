@@ -1,16 +1,16 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/plugins/wifi_ssid.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/on_demand.dart';
-import 'package:fl_clash/providers/state.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/config/on_demand.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/plugins/wifi_ssid.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/providers/on_demand.dart';
+import 'package:wren/providers/state.dart';
+import 'package:wren/state.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/config/on_demand.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

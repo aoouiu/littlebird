@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:collection/collection.dart';
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/mitm_module_file.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/database/database.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/custom_profile_issues.dart';
-import 'package:fl_clash/models/custom_proxy_names.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/ui/ui.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/common/mitm_module_file.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/database/database.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/custom_profile_issues.dart';
+import 'package:wren/models/custom_proxy_names.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/ui/ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart'

@@ -1,8 +1,8 @@
 import 'dart:isolate';
 
 import 'package:collection/collection.dart';
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:yaml/yaml.dart';
 
@@ -40,7 +40,7 @@ const defaultGeoXUrl = {
       'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat',
 };
 
-const defaultMixedPort = 7890;
+const defaultMixedPort = 52471;
 const defaultKeepAliveInterval = 30;
 const defaultTunMtu = 9000;
 const minTunMtu = 1280;
@@ -1594,7 +1594,7 @@ abstract class Dns with _$Dns {
     @Default(DnsMode.redirHost)
     @JsonKey(name: 'enhanced-mode')
     DnsMode enhancedMode,
-    @Default('198.18.0.1/16')
+    @Default('10.247.0.1/16')
     @JsonKey(name: 'fake-ip-range')
     String fakeIpRange,
     @Default('') @JsonKey(name: 'fake-ip-range6') String fakeIpRange6,
@@ -2568,7 +2568,7 @@ abstract class PatchClashConfig with _$PatchClashConfig {
     @JsonKey(name: 'external-controller-cors')
     bool externalControllerCors,
     @Default({}) Map<String, String> hosts,
-    @Default(true) @JsonKey(name: 'geo-auto-update') bool geoAutoUpdate,
+    @Default(false) @JsonKey(name: 'geo-auto-update') bool geoAutoUpdate,
     @Default(24) @JsonKey(name: 'geo-update-interval') int geoUpdateInterval,
     @Default(defaultTestUrl) @JsonKey(name: 'test-url') String testUrl,
     @Default({})

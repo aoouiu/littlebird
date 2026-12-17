@@ -1,5 +1,5 @@
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/core/api/mapping.dart';
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/core/api/mapping.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

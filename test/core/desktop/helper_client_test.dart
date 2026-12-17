@@ -4,10 +4,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/core/desktop/helper_client.dart';
-import 'package:fl_clash/core/desktop/launcher.dart';
-import 'package:fl_clash/core/desktop/model.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/core/desktop/helper_client.dart';
+import 'package:wren/core/desktop/launcher.dart';
+import 'package:wren/core/desktop/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';

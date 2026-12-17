@@ -27,7 +27,7 @@ _AppSettingProps _$AppSettingPropsFromJson(
   statusCardStyle:
       $enumDecodeNullable(_$StatusCardStyleEnumMap, json['statusCardStyle']) ??
       StatusCardStyle.bloom,
-  statusCardExitAddress: json['statusCardExitAddress'] as bool? ?? true,
+  statusCardExitAddress: json['statusCardExitAddress'] as bool? ?? false,
   memoryTrend: json['memoryTrend'] as bool? ?? false,
   onlyStatisticsProxy: json['onlyStatisticsProxy'] as bool? ?? false,
   trafficStatistics: json['trafficStatistics'] as bool? ?? true,
@@ -47,7 +47,7 @@ _AppSettingProps _$AppSettingPropsFromJson(
       ) ??
       TabAnimation.fade,
   floatingNavigationBar: json['floatingNavigationBar'] as bool? ?? true,
-  autoCheckUpdate: json['autoCheckUpdate'] as bool? ?? true,
+  autoCheckUpdate: json['autoCheckUpdate'] as bool? ?? false,
   updateChannel:
       $enumDecodeNullable(_$UpdateChannelEnumMap, json['updateChannel']) ??
       UpdateChannel.stable,
@@ -411,7 +411,7 @@ Map<String, dynamic> _$AuthenticationPropsToJson(
 
 _NetworkProps _$NetworkPropsFromJson(Map<String, dynamic> json) =>
     _NetworkProps(
-      systemProxy: json['systemProxy'] as bool? ?? true,
+      systemProxy: json['systemProxy'] as bool? ?? false,
       bypassDomain:
           (json['bypassDomain'] as List<dynamic>?)
               ?.map((e) => e as String)

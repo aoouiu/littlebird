@@ -2,8 +2,8 @@
 
 import 'dart:io';
 
-import 'package:fl_clash/common/context.dart';
-import 'package:fl_clash/common/system.dart';
+import 'package:wren/common/context.dart';
+import 'package:wren/common/system.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -383,8 +383,8 @@ enum GeneralOverrideKey with OverrideKey {
 enum ExternalControllerStatus {
   @JsonValue('')
   close(''),
-  @JsonValue('127.0.0.1:9090')
-  open('127.0.0.1:9090');
+  @JsonValue('127.0.0.1:52472')
+  open('127.0.0.1:52472');
 
   final String value;
 

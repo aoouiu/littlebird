@@ -1,6 +1,6 @@
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/ui/null_status_illustration.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/ui/null_status_illustration.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prism_ui/prism_ui.dart';

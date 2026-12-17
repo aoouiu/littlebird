@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/enum/enum.dart' show CoreStatus;
-import 'package:fl_clash/models/models.dart' show Tailscale;
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/views/config/tailscale.dart';
-import 'package:fl_clash/views/dashboard/widgets/tailnet_hero.dart';
-import 'package:fl_clash/widgets/widgets.dart'
+import 'package:wren/core/core.dart';
+import 'package:wren/enum/enum.dart' show CoreStatus;
+import 'package:wren/models/models.dart' show Tailscale;
+import 'package:wren/providers/providers.dart';
+import 'package:wren/state.dart';
+import 'package:wren/views/config/tailscale.dart';
+import 'package:wren/views/dashboard/widgets/tailnet_hero.dart';
+import 'package:wren/widgets/widgets.dart'
     show Card, FigureCard, pushNestedPage;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

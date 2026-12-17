@@ -1,20 +1,15 @@
-import 'dart:async';
-import 'dart:io';
-
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/mitm_network.dart';
-import 'package:fl_clash/core/desktop/privilege.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/form/form.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/mitm.dart';
-import 'package:fl_clash/views/config/override.dart';
-import 'package:fl_clash/views/config/tun.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/common/mitm_network.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/form/form.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/providers/mitm.dart';
+import 'package:wren/views/config/override.dart';
+import 'package:wren/views/config/tun.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' show dirname, join;
 
 typedef _VpnUpdate<T> = VpnProps Function(VpnProps state, T value);
 
@@ -292,28 +287,6 @@ class PacScriptItem extends ConsumerWidget {
   }
 }
 
-class LoopbackItem extends StatelessWidget {
-  const LoopbackItem({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListItem(
-      title: Text(context.appLocalizations.loopback),
-      onTap: () {
-        final win = windows;
-        if (win != null) {
-          unawaited(
-            win.runas(
-              '"${join(dirname(Platform.resolvedExecutable), "EnableLoopback.exe")}"',
-              '',
-            ),
-          );
-        }
-      },
-    );
-  }
-}
-
 const _maxUint32 = 0xFFFFFFFF;
 
 class _NumberItem extends ConsumerWidget {
@@ -476,7 +449,7 @@ List<Widget> networkOptionsItems({
   required bool isCustomInterfaceName,
 }) {
   return [
-    if (isDesktop) const TUNItem(),
+    if (isDesktop && !system.isWindows) const TUNItem(),
     // makeRealProfileTask drops interface-name on Android, so these rows only
     // apply on desktop.
     if (isDesktop) ...[
@@ -533,7 +506,6 @@ class SystemProxySection extends ConsumerWidget {
         const SystemProxyItem(),
         const PacModeItem(),
         if (pacMode) const PacScriptItem() else const BypassDomainItem(),
-        if (system.isWindows) const LoopbackItem(),
       ],
     );
   }
@@ -556,7 +528,9 @@ class NetworkOptionsSection extends ConsumerWidget {
         isDesktop: system.isDesktop,
         isCustomInterfaceName: isCustomInterfaceName,
       ),
-      footer: system.isDesktop ? appLocalizations.tunDesc : null,
+      footer: system.isDesktop && !system.isWindows
+          ? appLocalizations.tunDesc
+          : null,
     );
   }
 }
@@ -575,11 +549,12 @@ class NetworkListView extends StatelessWidget {
         if (system.isAndroid) const VpnSections(),
         if (system.isDesktop) const SystemProxySection(),
         const NetworkOptionsSection(),
-        TunSection(
-          isDesktop: system.isDesktop,
-          isLinux: system.isLinux,
-          isWindows: system.isWindows,
-        ),
+        if (!system.isWindows)
+          TunSection(
+            isDesktop: system.isDesktop,
+            isLinux: system.isLinux,
+            isWindows: system.isWindows,
+          ),
         generateSection(
           title: context.appLocalizations.outbound,
           items: outboundItems(

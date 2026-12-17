@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:fl_clash/database/usage.dart';
+import 'package:wren/database/usage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' show basename;
 

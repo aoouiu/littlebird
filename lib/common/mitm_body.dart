@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:fl_clash/common/mitm_protobuf.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/common/mitm_protobuf.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 
 enum MitmBodyKind { text, image, binary }
 

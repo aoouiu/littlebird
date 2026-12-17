@@ -2,14 +2,14 @@ import 'dart:ffi';
 import 'dart:io';
 
 import 'package:ffi/ffi.dart';
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/dialog.dart';
-import 'package:fl_clash/common/linux_elevation.dart';
-import 'package:fl_clash/common/path.dart';
-import 'package:fl_clash/common/print.dart';
-import 'package:fl_clash/common/system.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/dialog.dart';
+import 'package:wren/common/linux_elevation.dart';
+import 'package:wren/common/path.dart';
+import 'package:wren/common/print.dart';
+import 'package:wren/common/system.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:prism_ui/banner.dart';
 
@@ -122,7 +122,7 @@ class CorePrivilege {
       return AuthorizeCode.error;
     }
     if (system.isWindows) {
-      return await windows?.registerService() ?? AuthorizeCode.error;
+      return AuthorizeCode.error;
     }
     if (system.hasHelperService) {
       return await linux?.registerService() ?? AuthorizeCode.error;

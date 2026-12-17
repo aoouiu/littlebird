@@ -17,7 +17,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 const RUNNER_WINDOW_CLASS: &str = "flutter_runner_win32_window";
-pub const LINK_COPY_DATA: usize = 0x464C_4C4B;
+pub const LINK_COPY_DATA: usize = 0x5752_4E4C;
 const FORWARD_TIMEOUT_MILLISECONDS: u32 = 5_000;
 pub const HANDLED: isize = 1;
 const WINDOW_WAIT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -70,7 +70,7 @@ fn instance_name(prefix: &str) -> Vec<u16> {
 pub fn activate_message() -> u32 {
     static MESSAGE: OnceLock<u32> = OnceLock::new();
     *MESSAGE.get_or_init(|| {
-        let name = instance_name("flclash.activate:");
+        let name = instance_name("wren.activate:");
         unsafe { RegisterWindowMessageW(name.as_ptr()) }
     })
 }
@@ -78,7 +78,7 @@ pub fn activate_message() -> u32 {
 // The handle stays open for the life of the process. An elevated owner's
 // mutex is denied to a non-elevated launch: taken all the same.
 fn claim_instance() -> bool {
-    let name = instance_name("Local\\flclash.instance:");
+    let name = instance_name("Local\\wren.instance:");
     let mutex = unsafe { CreateMutexW(std::ptr::null(), 0, name.as_ptr()) };
     let error = unsafe { GetLastError() };
     if mutex.is_null() {
@@ -153,7 +153,7 @@ fn running_window() -> HWND {
 }
 
 #[no_mangle]
-pub extern "C" fn flclash_find_running_window() -> HWND {
+pub extern "C" fn wren_find_running_window() -> HWND {
     let deadline = std::time::Instant::now() + WINDOW_WAIT;
     loop {
         if claim_instance() {
@@ -199,7 +199,7 @@ fn send_until_handled(
 }
 
 #[no_mangle]
-pub extern "C" fn flclash_forward_links(window: HWND) {
+pub extern "C" fn wren_forward_links(window: HWND) {
     if window.is_null() {
         return;
     }
@@ -217,7 +217,7 @@ pub extern "C" fn flclash_forward_links(window: HWND) {
 }
 
 #[no_mangle]
-pub extern "C" fn flclash_activate_window(window: HWND) {
+pub extern "C" fn wren_activate_window(window: HWND) {
     if window.is_null() {
         return;
     }

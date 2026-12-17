@@ -1,5 +1,5 @@
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/plugins/wifi_ssid.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/plugins/wifi_ssid.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

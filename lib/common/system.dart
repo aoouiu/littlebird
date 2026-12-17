@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/print.dart';
-import 'package:fl_clash/common/system_dns.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/print.dart';
+import 'package:wren/common/system_dns.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:rust_api/rust_api.dart' as rust_api;
@@ -56,8 +56,9 @@ class System {
 
   late final bool _hasSystemd = Directory('/run/systemd/system').existsSync();
 
-  bool get hasHelperService =>
-      isWindows || (isLinux && !isAppImage && _hasSystemd);
+  /// The Windows build is portable: it starts the Core as a plain child
+  /// process and never installs a service.
+  bool get hasHelperService => isLinux && !isAppImage && _hasSystemd;
 
   /// `SERVICE_DISABLED`, the service start type no start request can override.
   static const _serviceDisabled = 4;

@@ -1,12 +1,12 @@
 library;
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/clash_config.dart';
-import 'package:fl_clash/models/config.dart' show tailscaleOutbound;
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/clash_config.dart';
+import 'package:wren/models/config.dart' show tailscaleOutbound;
+import 'package:wren/state.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 

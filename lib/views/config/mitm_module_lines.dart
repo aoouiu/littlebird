@@ -1,12 +1,12 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/mitm.dart';
-import 'package:fl_clash/views/config/mitm_hosts.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/mitm.dart';
+import 'package:wren/views/config/mitm_hosts.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 

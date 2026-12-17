@@ -1,11 +1,11 @@
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/editor/clash_schema.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/views/config/dns.dart';
-import 'package:fl_clash/views/config/network.dart';
-import 'package:fl_clash/views/config/override.dart';
-import 'package:fl_clash/views/config/tun.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/editor/clash_schema.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/views/config/dns.dart';
+import 'package:wren/views/config/network.dart';
+import 'package:wren/views/config/override.dart';
+import 'package:wren/views/config/tun.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/src/concord_schema.dart';

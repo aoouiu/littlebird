@@ -1,8 +1,8 @@
-import 'package:fl_clash/core/api/core_client.dart';
-import 'package:fl_clash/core/api/model_api.dart';
-import 'package:fl_clash/core/api/rpc_core_api.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/core/api/core_client.dart';
+import 'package:wren/core/api/model_api.dart';
+import 'package:wren/core/api/rpc_core_api.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_channel.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/print.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/common/print.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:flutter/foundation.dart';
 
 /// Resolves once, then hands out the value rather than the future that

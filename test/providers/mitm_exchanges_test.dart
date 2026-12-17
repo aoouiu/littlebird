@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/core.dart';
-import 'package:fl_clash/providers/mitm.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/core.dart';
+import 'package:wren/providers/mitm.dart';
 import 'package:riverpod/riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';

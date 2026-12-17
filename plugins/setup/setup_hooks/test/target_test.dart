@@ -46,12 +46,10 @@ void main() {
     );
   });
 
-  test('only Linux and Windows ship the Helper', () {
+  test('only Linux ships the Helper', () {
     expect(desktop.where((target) => target.hasHelper).map((t) => t.os), [
       OS.linux,
       OS.linux,
-      OS.windows,
-      OS.windows,
     ]);
   });
 }

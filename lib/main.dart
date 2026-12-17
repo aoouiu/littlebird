@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/pages/error.dart';
-import 'package:fl_clash/providers/app.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/pages/error.dart';
+import 'package:wren/providers/app.dart';
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart';
@@ -42,10 +42,10 @@ void main() {
         await RustLib.init();
         final version = await system.init(() => app!.getDeviceInfo());
         final container = await bootstrap.init(version);
-        await FlClashHttpOverrides.trustCoreRoots();
-        HttpOverrides.global = FlClashHttpOverrides(container);
+        await AppHttpOverrides.trustCoreRoots();
+        HttpOverrides.global = AppHttpOverrides(container);
         request.attach(
-          proxyFor: (uri) => FlClashHttpOverrides.findProxyFor(container, uri),
+          proxyFor: (uri) => AppHttpOverrides.findProxyFor(container, uri),
           userAgent: () => globalState.ua,
         );
         runApp(buildAppRoot(container));

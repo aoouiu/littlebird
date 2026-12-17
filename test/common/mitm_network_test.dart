@@ -1,4 +1,4 @@
-import 'package:fl_clash/common/mitm_network.dart';
+import 'package:wren/common/mitm_network.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

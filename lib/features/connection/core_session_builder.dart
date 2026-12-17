@@ -1,4 +1,4 @@
-import 'package:fl_clash/providers/app.dart';
+import 'package:wren/providers/app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

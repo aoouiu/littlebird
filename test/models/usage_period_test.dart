@@ -1,5 +1,5 @@
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/usage_period.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/usage_period.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

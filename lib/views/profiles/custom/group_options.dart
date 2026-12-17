@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/l10n/l10n.dart';
-import 'package:fl_clash/models/models.dart' hide FileInfo;
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/l10n/l10n.dart';
+import 'package:wren/models/models.dart' hide FileInfo;
 
 const _defaultEmptyFallback = 'COMPATIBLE';
 

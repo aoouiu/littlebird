@@ -1,7 +1,7 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/ui/icons/icons.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/prism_ui.dart';
@@ -77,7 +77,7 @@ const serviceFaultStatusPreviews = <LiveStatus>[
   ServiceFaultsStatus([
     ServiceFault(
       service: FaultService.mixed,
-      address: '127.0.0.1:7890',
+      address: '127.0.0.1:52471',
       reason: FaultReason.addressInUse,
       message: 'Address already in use (os error 48)',
     ),

@@ -8,13 +8,13 @@ import 'package:code_forge/code_forge.dart'
         CodeForgeDocument,
         CodeForgeKeyboardShortcuts,
         UndoRedoController;
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/editor/editor.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/editor/editor.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/state.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -23,7 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'editor_view.dart';
 
 export 'package:code_forge/code_forge.dart' show CodeForgeDocument;
-export 'package:fl_clash/features/editor/editor.dart'
+export 'package:wren/features/editor/editor.dart'
     show EditorSchema, readRelaxed;
 export 'editor_view.dart' show EditorView, EditorViewState, editorNativeReady;
 

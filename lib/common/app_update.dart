@@ -3,16 +3,16 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
-import 'package:fl_clash/common/constant.dart';
-import 'package:fl_clash/common/file.dart';
-import 'package:fl_clash/common/macos_update.dart';
-import 'package:fl_clash/common/path.dart';
-import 'package:fl_clash/common/print.dart';
-import 'package:fl_clash/common/release_asset.dart';
-import 'package:fl_clash/common/release_version.dart';
-import 'package:fl_clash/common/system.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/plugins/app.dart';
+import 'package:wren/common/constant.dart';
+import 'package:wren/common/file.dart';
+import 'package:wren/common/macos_update.dart';
+import 'package:wren/common/path.dart';
+import 'package:wren/common/print.dart';
+import 'package:wren/common/release_asset.dart';
+import 'package:wren/common/release_version.dart';
+import 'package:wren/common/system.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/plugins/app.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:path/path.dart';
@@ -83,7 +83,11 @@ Future<String> get macosInstallFailurePath async {
   return join(await appPath.updateDirPath, 'install-failed');
 }
 
-SelfUpdateAsset? get selfUpdateAsset => resolveSelfUpdateAsset();
+/// This build never asks GitHub for releases and never downloads one.
+const selfUpdateEnabled = false;
+
+SelfUpdateAsset? get selfUpdateAsset =>
+    selfUpdateEnabled ? resolveSelfUpdateAsset() : null;
 
 @visibleForTesting
 Future<bool> Function(Uri uri) launchReleasePage = launchUrl;

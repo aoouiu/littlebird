@@ -2,25 +2,25 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/core/api/channels/ffi_channel.dart';
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/database/database.dart' as db;
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/manager/android_manager.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/plugins/service.dart';
+import 'package:wren/common/common.dart';
+import 'package:wren/core/api/channels/ffi_channel.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/database/database.dart' as db;
+import 'package:wren/enum/enum.dart';
+import 'package:wren/manager/android_manager.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/plugins/service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
-import 'package:fl_clash/providers/action.dart';
-import 'package:fl_clash/providers/app.dart';
-import 'package:fl_clash/providers/config.dart';
-import 'package:fl_clash/providers/core.dart';
-import 'package:fl_clash/providers/database.dart';
-import 'package:fl_clash/providers/http.dart';
-import 'package:fl_clash/providers/state.dart';
-import 'package:fl_clash/providers/tailnet.dart';
-import 'package:fl_clash/state.dart';
+import 'package:wren/providers/action.dart';
+import 'package:wren/providers/app.dart';
+import 'package:wren/providers/config.dart';
+import 'package:wren/providers/core.dart';
+import 'package:wren/providers/database.dart';
+import 'package:wren/providers/http.dart';
+import 'package:wren/providers/state.dart';
+import 'package:wren/providers/tailnet.dart';
+import 'package:wren/state.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -3301,7 +3301,7 @@ void main() {
       test(
         'disconnected service keeps proxy and the primary button only stops',
         () async {
-          String proxy() => FlClashHttpOverrides.findProxyFor(
+          String proxy() => AppHttpOverrides.findProxyFor(
             scoped,
             Uri.https('example.test', '/'),
           );
@@ -3342,7 +3342,7 @@ void main() {
         expect(scoped.read(isStartProvider), isTrue);
         expect(scoped.read(runTimeProvider), isNull);
         expect(
-          FlClashHttpOverrides.findProxyFor(
+          AppHttpOverrides.findProxyFor(
             scoped,
             Uri.https('example.test', '/'),
           ),

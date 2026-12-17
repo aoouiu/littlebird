@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:isolate';
 
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/mitm.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/mitm.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'core_mocks.dart';

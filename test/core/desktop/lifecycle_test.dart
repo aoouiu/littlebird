@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:fl_clash/core/api/channels/socket_channel.dart';
-import 'package:fl_clash/core/api/core_client.dart';
-import 'package:fl_clash/core/desktop/helper_client.dart';
-import 'package:fl_clash/core/desktop/launcher.dart';
-import 'package:fl_clash/core/desktop/lifecycle.dart';
-import 'package:fl_clash/core/desktop/model.dart';
-import 'package:fl_clash/core/desktop/transport.dart';
+import 'package:wren/core/api/channels/socket_channel.dart';
+import 'package:wren/core/api/core_client.dart';
+import 'package:wren/core/desktop/helper_client.dart';
+import 'package:wren/core/desktop/launcher.dart';
+import 'package:wren/core/desktop/lifecycle.dart';
+import 'package:wren/core/desktop/model.dart';
+import 'package:wren/core/desktop/transport.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';

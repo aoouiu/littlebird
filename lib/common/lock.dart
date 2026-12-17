@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:flutter/foundation.dart';
 
 import 'path.dart';

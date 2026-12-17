@@ -1,23 +1,23 @@
-import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/common/ip_quality.dart';
-import 'package:fl_clash/core/service_probe.dart'
+import 'package:wren/common/common.dart';
+import 'package:wren/common/ip_quality.dart';
+import 'package:wren/core/service_probe.dart'
     show directOutbound, routedOutbound;
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/features/features.dart';
-import 'package:fl_clash/features/ip_quality/labels.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/providers/ip_quality.dart';
-import 'package:fl_clash/providers/outbound_ip.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/providers/routed_probe.dart';
-import 'package:fl_clash/state.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/widgets/card.dart';
-import 'package:fl_clash/views/dashboard/widgets/status_card.dart';
-import 'package:fl_clash/views/dashboard/widgets/su_access_glow.dart';
-import 'package:fl_clash/widgets/widgets.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/features/features.dart';
+import 'package:wren/features/ip_quality/labels.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/providers/ip_quality.dart';
+import 'package:wren/providers/outbound_ip.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/providers/routed_probe.dart';
+import 'package:wren/state.dart';
+import 'package:wren/ui/icons/icons.dart';
+import 'package:wren/views/dashboard/layout.dart';
+import 'package:wren/views/dashboard/widgets/card.dart';
+import 'package:wren/views/dashboard/widgets/status_card.dart';
+import 'package:wren/views/dashboard/widgets/su_access_glow.dart';
+import 'package:wren/widgets/widgets.dart';
 import 'dart:async';
 import 'dart:math' as math;
 

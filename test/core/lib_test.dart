@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:fl_clash/common/app_localizations.dart';
-import 'package:fl_clash/core/api/channels/ffi_channel.dart';
-import 'package:fl_clash/core/api/frame_channel.dart';
-import 'package:fl_clash/core/desktop/model.dart';
-import 'package:fl_clash/core/lib.dart';
-import 'package:fl_clash/models/models.dart';
-import 'package:fl_clash/plugins/service.dart';
-import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/state.dart';
+import 'package:wren/common/app_localizations.dart';
+import 'package:wren/core/api/channels/ffi_channel.dart';
+import 'package:wren/core/api/frame_channel.dart';
+import 'package:wren/core/desktop/model.dart';
+import 'package:wren/core/lib.dart';
+import 'package:wren/models/models.dart';
+import 'package:wren/plugins/service.dart';
+import 'package:wren/providers/providers.dart';
+import 'package:wren/state.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

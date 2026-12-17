@@ -1,9 +1,9 @@
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/core/api/errors.dart';
-import 'package:fl_clash/core/api/mapping.dart';
-import 'package:fl_clash/core/api/model_api.dart';
-import 'package:fl_clash/enum/enum.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/core/api/errors.dart';
+import 'package:wren/core/api/mapping.dart';
+import 'package:wren/core/api/model_api.dart';
+import 'package:wren/enum/enum.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 

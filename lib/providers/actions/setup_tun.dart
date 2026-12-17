@@ -102,7 +102,7 @@ mixin _SetupTunAuthorization on _$SetupAction {
   /// Android's TUN comes from VpnService or the root mode, never from the
   /// app's TUN setting, which a desktop backup can still carry there.
   @protected
-  bool get tunNeedsAuthorization => system.isDesktop;
+  bool get tunNeedsAuthorization => system.isDesktop && !system.isWindows;
 
   bool _tunWanted(bool enableTun) =>
       enableTun && tunNeedsAuthorization && !ref.read(safeModeProvider);

@@ -124,7 +124,7 @@ TrayState trayState(Ref ref) {
     port: clashConfig.mixedPort,
     autoLaunch: appSetting.autoLaunch,
     systemProxy: systemProxy,
-    tunEnable: clashConfig.tunEnable,
+    tunEnable: clashConfig.tunEnable && !system.isWindows,
     isStart: isStart,
     suspended: isStart && suspended,
     groups: groups,

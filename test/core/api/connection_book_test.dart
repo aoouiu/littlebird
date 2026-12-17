@@ -1,7 +1,7 @@
-import 'package:fl_clash/core/api/connection_book.dart';
-import 'package:fl_clash/core/api/core_api.dart';
-import 'package:fl_clash/core/api/dto.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:wren/core/api/connection_book.dart';
+import 'package:wren/core/api/core_api.dart';
+import 'package:wren/core/api/dto.dart';
+import 'package:wren/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ConnectionInfo _info(

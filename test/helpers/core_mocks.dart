@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:fl_clash/core/core.dart';
-import 'package:fl_clash/enum/enum.dart';
+import 'package:wren/core/core.dart';
+import 'package:wren/enum/enum.dart';
 import 'package:mocktail/mocktail.dart';
 
 final class DecodedProxiesReset extends ProxiesReset {
